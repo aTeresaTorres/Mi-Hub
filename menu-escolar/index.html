@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Menú Escolar · Mi Hub</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a href="../index.html" class="btn-home" title="Volver al inicio">← Inicio</a>
+
+<!-- ============================= -->
+<!-- BARRA SUPERIOR CON API KEY    -->
+<!-- ============================= -->
+<div class="api-bar">
+  <button id="btn-api-toggle" class="btn-api-toggle" type="button" title="Configurar API Key de Gemini">
+    🔑
+    <span id="api-status-dot" class="api-dot api-dot-off"></span>
+  </button>
+
+  <div id="api-panel" class="api-panel" hidden>
+    <div class="api-panel-header">
+      <span>Configurar API Key de Gemini</span>
+      <button id="btn-api-close" class="api-close" type="button" aria-label="Cerrar">✕</button>
+    </div>
+
+    <p class="api-help">
+      Pega tu API Key de Google AI Studio.
+      Se guarda solo en tu navegador.
+      <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Obtener una gratis</a>
+    </p>
+
+    <div class="api-input-row">
+      <input
+        type="password"
+        id="in-api-key"
+        class="input api-input"
+        placeholder="Tu API Key..."
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <button id="btn-api-toggle-visibility" class="btn-eye" type="button" title="Mostrar/ocultar">👁</button>
+    </div>
+
+    <div class="api-actions">
+      <button id="btn-api-save" class="btn-primario api-btn-save" type="button">Guardar</button>
+      <button id="btn-api-clear" class="btn-secundario api-btn-clear" type="button">Borrar</button>
+    </div>
+
+    <div id="api-feedback" class="api-feedback"></div>
+  </div>
+</div>
+
+<header class="hero">
+  <h1>Menú Escolar</h1>
+  <p>Elige cómo capturar el menú: con una foto o dictándolo con tu voz</p>
+</header>
+
+<!-- ============================= -->
+<!-- CAPTURA + EDICIÓN             -->
+<!-- ============================= -->
+<main id="pantalla-captura" class="pantalla">
+
+  <section class="card">
+    <label class="field-label">Línea 1</label>
+    <input type="text" id="in-linea1" class="input" value="Primaria">
+
+    <label class="field-label" style="margin-top:14px;">Escuela</label>
+    <select id="in-linea2" class="input">
+      <option value="Niños Héroes">Niños Héroes</option>
+      <option value="Emiliano Zapata T.V.">Emiliano Zapata T.V.</option>
+      <option value="J. Jesús Ventura T.M.">J. Jesús Ventura T.M.</option>
+      <option value="Heliodoro Silva Palacios T.M.">Heliodoro Silva Palacios T.M.</option>
+      <option value="Carmen Serdán T.M.">Carmen Serdán T.M.</option>
+    </select>
+  </section>
+
+  <section class="card">
+    <div class="card-header">Capturar menú con IA</div>
+
+    <!-- Selector de método -->
+    <div class="method-selector" role="tablist" aria-label="Método de entrada">
+      <button class="method-btn active" type="button" data-method="foto" role="tab" aria-selected="true">
+        <span class="method-icon">📷</span>
+        <span class="method-label">Foto</span>
+      </button>
+      <button class="method-btn" type="button" data-method="voz" role="tab" aria-selected="false">
+        <span class="method-icon">🎤</span>
+        <span class="method-label">Voz</span>
+      </button>
+    </div>
+
+    <!-- Método: FOTO -->
+    <div id="panel-foto" class="method-panel">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Subir foto del menú">
+        <input type="file" id="in-foto" accept="image/*" capture="environment" hidden>
+        <div id="dropzone-empty" class="dropzone-empty">
+          <div class="dropzone-icon">📸</div>
+          <div class="dropzone-text">Toca para tomar foto o elegir imagen</div>
+          <div class="dropzone-hint">JPG, PNG, WEBP · Máx. recomendado 10 MB</div>
+        </div>
+        <div id="dropzone-preview" class="dropzone-preview" hidden>
+          <img id="img-preview" alt="Vista previa del menú">
+          <button id="btn-quitar-foto" class="btn-quitar-foto" type="button" aria-label="Quitar foto">✕</button>
+        </div>
+      </div>
+
+      <label class="field-label" style="margin-top:14px;">Instrucciones para la foto (opcional)</label>
+      <textarea
+        id="texto-extra-foto"
+        class="textarea"
+        rows="2"
+        placeholder="Ej: los guisados están en la columna derecha, los precios están en rojo, etc."
+      ></textarea>
+    </div>
+
+    <!-- Método: VOZ -->
+    <div id="panel-voz" class="method-panel" hidden>
+      <div class="voice-box">
+        <div class="voice-controls">
+          <button id="btn-mic" class="btn-mic" type="button" aria-label="Iniciar dictado">
+            <span class="mic-icon">🎤</span>
+            <span id="mic-label">Iniciar dictado</span>
+          </button>
+          <button id="btn-mic-clear" class="btn-secundario" type="button">Borrar texto</button>
+        </div>
+        <div id="voz-estado" class="voice-status">El dictado funciona mejor en Chrome / Edge de escritorio y Android.</div>
+      </div>
+
+      <label class="field-label" style="margin-top:14px;">Lo que dictaste (puedes corregirlo a mano)</label>
+      <textarea
+        id="texto-voz"
+        class="textarea"
+        rows="5"
+        placeholder="El lunes tacos a 3 x 25 y agua de jamaica a 15. El martes enchiladas a 30 con agua de horchata. De guisado el lunes picadillo..."
+      ></textarea>
+
+      <label class="field-label" style="margin-top:14px;">Instrucciones para la voz (opcional)</label>
+      <textarea
+        id="texto-extra-voz"
+        class="textarea"
+        rows="2"
+        placeholder="Ej: si digo 'de guisado' me refiero a la sección de guisados. Si digo 'con agua' incluye la bebida del día."
+      ></textarea>
+    </div>
+
+    <button id="btn-generar" class="btn-primario" type="button">
+      Procesar con IA
+    </button>
+
+    <div id="estado-ia" class="estado"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">Comidas por día</div>
+    <div id="dias-container"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">Guisados del día</div>
+    <div id="guisados-container"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">Diariamente</div>
+    <div id="diariamente-container"></div>
+    <button class="add-row-btn" type="button" onclick="agregarItemDiario()">+ Agregar producto</button>
+  </section>
+
+  <section class="card">
+    <div class="card-header">Textos finales</div>
+
+    <label class="field-label">Porción infantil</label>
+    <input type="text" id="in-footer-infantil" class="input" value="Porción infantil $35">
+
+    <label class="field-label" style="margin-top:14px;">Porción maestros</label>
+    <input type="text" id="in-footer-maestros" class="input" value="Porción maestros $55">
+  </section>
+
+  <div class="acciones-finales">
+    <button id="btn-ver-preview" class="btn-primario" type="button">
+      Aplicar y ver menú completo
+    </button>
+    <button id="btn-limpiar" class="btn-peligro" type="button">
+      Limpiar todo el menú
+    </button>
+  </div>
+
+</main>
+
+<!-- ============================= -->
+<!-- VISTA PREVIA                  -->
+<!-- ============================= -->
+<main id="pantalla-resultado" class="pantalla">
+
+  <header class="hero">
+    <div class="card-header"></div>
+    <h1>Vista previa</h1>
+    <p>Descarga el menú semanal, cada día o la sección de diariamente</p>
+  </header>
+
+  <div class="canvas-wrapper">
+    <div class="canvas-container" id="menu-card">
+      <div class="header">
+        <div class="institution-info">
+          <div class="inst-line1" id="out-linea1">Primaria</div>
+          <div class="inst-line2" id="out-linea2">Niños Héroes</div>
+        </div>
+        <div class="date-box">
+          <div class="subtitle">MENÚ</div>
+          <span>SEMANAL</span>
+        </div>
+      </div>
+
+      <div class="main-title">COOPERATIVA ESCOLAR</div>
+
+      <div class="content-grid">
+        <div class="left-column" id="dias-render"></div>
+        <div class="right-column">
+          <div class="menu-card card-magenta" id="card-diariamente">
+            <div class="card-title">DIARIAMENTE</div>
+            <div class="menu-list" id="out-diariamente"></div>
+          </div>
+          <div id="card-guisados-wrap">
+            <div class="menu-card card-magenta" id="card-guisados">
+              <div class="card-title">GUISADOS</div>
+              <div class="menu-list" id="out-guisados"></div>
+            </div>
+            <div class="footer-text" id="out-footer-infantil">Porción infantil $35</div>
+            <div class="footer-text" id="out-footer-maestros" style="font-size:12px; color:#555; margin-top:2px;">Porción maestros $55</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="btn-wrapper">
+      <button class="btn-descarga" onclick="descargarImagen('menu-card', 'menu_semanal.png')">Descargar menú semanal</button>
+    </div>
+  </div>
+
+  <div class="canvas-divider"><span>Menús por día</span></div>
+
+  <div id="day-menus-container"></div>
+
+  <div class="canvas-divider" id="divider-diario"><span>Diariamente</span></div>
+
+  <div id="diario-only-container">
+    <div class="diario-only-container" id="diario-only-canvas">
+      <div class="diario-only-title">DIARIAMENTE</div>
+      <div class="diario-only-items" id="diario-only-items"></div>
+    </div>
+    <div class="btn-wrapper">
+      <button class="btn-descarga" onclick="descargarImagen('diario-only-canvas', 'diariamente.png')">Descargar diariamente</button>
+    </div>
+  </div>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

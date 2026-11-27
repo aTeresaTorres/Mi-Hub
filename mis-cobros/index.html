@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis cobros</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a href="../index.html" class="btn-home" title="Volver al inicio">← Inicio</a>
+
+<main>
+  <header>
+    <h1>Mis cobros</h1>
+    <button class="primary" id="add">+ Agregar</button>
+  </header>
+  <div id="list"></div>
+</main>
+
+<dialog id="dlg">
+  <form id="f" method="dialog">
+    <strong id="dt">Nuevo cobro</strong>
+    <label>Título</label><input id="title" required placeholder="Spotify, préstamo...">
+    <div class="row">
+      <div>
+        <label>Frecuencia</label>
+        <select id="freq">
+          <option value="once">Único</option>
+          <option value="weekly">Semanal</option>
+          <option value="biweekly">Quincenal (cada 15 días)</option>
+          <option value="monthly" selected>Mensual</option>
+          <option value="bimonthly">Bimestral</option>
+          <option value="yearly">Anual</option>
+        </select>
+      </div>
+      <div>
+        <label id="startL">Fecha de inicio</label>
+        <input type="date" id="start" required>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>Fecha en que presté (opcional)</label>
+        <input type="date" id="loan">
+      </div>
+      <div>
+        <label>Monto total</label>
+        <input type="number" id="amount" step="0.01" min="0" required>
+      </div>
+    </div>
+    <label>Personas</label>
+    <div id="people"></div>
+    <div style="display:flex;gap:6px;align-items:center">
+      <button type="button" id="addP">+ Persona</button>
+      <button type="button" id="split">Dividir igual</button>
+      <span id="sum"></span>
+    </div>
+    <label>Nota</label>
+    <textarea id="note" rows="2"></textarea>
+    <div class="foot">
+      <button type="button" id="cancel">Cancelar</button>
+      <button class="primary" id="save">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Generador de Menú DIF</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a href="../index.html" class="btn-home" title="Volver al inicio">← Inicio</a>
+
+<div class="app-wrapper">
+  <!-- Panel de controles -->
+  <div class="controls">
+    <div class="controls-header">
+      <h2>Datos del Menú</h2>
+    </div>
+
+    <!-- Rango de fechas -->
+    <div class="form-row">
+      <div class="form-group">
+        <label>Fecha inicio</label>
+        <input type="date" id="in-fecha-inicio" onchange="actualizarFechas()">
+      </div>
+      <div class="form-group">
+        <label>Fecha fin</label>
+        <input type="date" id="in-fecha-fin" onchange="actualizarFechas()">
+      </div>
+    </div>
+
+    <!-- Días a mostrar -->
+    <div class="form-group">
+      <label>Días a mostrar</label>
+      <div class="day-checkboxes" id="day-checkboxes">
+        <label class="day-checkbox active-lunes">
+          <input type="checkbox" value="lunes" checked onchange="toggleDia('lunes')"> Lun
+        </label>
+        <label class="day-checkbox active-martes">
+          <input type="checkbox" value="martes" checked onchange="toggleDia('martes')"> Mar
+        </label>
+        <label class="day-checkbox active-miercoles">
+          <input type="checkbox" value="miercoles" checked onchange="toggleDia('miercoles')"> Mié
+        </label>
+        <label class="day-checkbox active-jueves">
+          <input type="checkbox" value="jueves" checked onchange="toggleDia('jueves')"> Jue
+        </label>
+        <label class="day-checkbox active-viernes">
+          <input type="checkbox" value="viernes" checked onchange="toggleDia('viernes')"> Vie
+        </label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Lunes</label>
+      <input type="text" id="in-lunes" value="Sopa de fideo con verduras" oninput="actualizar()">
+    </div>
+    <div class="form-group">
+      <label>Martes</label>
+      <input type="text" id="in-martes" value="Torta de huevo con salsa roja con verduras" oninput="actualizar()">
+    </div>
+    <div class="form-group">
+      <label>Miércoles</label>
+      <input type="text" id="in-miercoles" value="Tortitas de papa con atún y verduras" oninput="actualizar()">
+    </div>
+    <div class="form-group">
+      <label>Jueves</label>
+      <input type="text" id="in-jueves" value="Huevos a la mexicana con calabacitas" oninput="actualizar()">
+    </div>
+    <div class="form-group">
+      <label>Viernes</label>
+      <input type="text" id="in-viernes" value="Tacos de carne asada con ensalada" oninput="actualizar()">
+    </div>
+    <div class="form-group">
+      <label>Cuota de Recuperación ($)</label>
+      <input type="text" id="in-cuota" value="15" oninput="actualizar()">
+    </div>
+
+    <button class="btn-primary" onclick="descargarImagen()">Generar e Imprimir Imagen</button>
+  </div>
+
+  <!-- CANVAS: Plantilla del menú -->
+  <div class="canvas-container" id="menu-card">
+    <div class="header">
+      <div class="logo">DIF</div>
+      <div class="date-box">
+        <div class="subtitle">SEMANA DEL</div>
+        <span id="out-semana">31 DE AGOSTO<br>AL 4 DE SEPTIEMBRE</span>
+      </div>
+    </div>
+
+    <div class="main-title">DESAYUNOS ESCOLARES</div>
+
+    <div class="days-list" id="days-list-container">
+      <div class="day-row" id="row-lunes">
+        <div class="day-badge bg-lunes">LUNES</div>
+        <div class="day-content" id="out-lunes">Sopa de fideo con verduras</div>
+      </div>
+      <div class="day-row" id="row-martes">
+        <div class="day-badge bg-martes">MARTES</div>
+        <div class="day-content" id="out-martes">Torta de huevo con salsa roja con verduras</div>
+      </div>
+      <div class="day-row" id="row-miercoles">
+        <div class="day-badge bg-miercoles">MIÉRCOLES</div>
+        <div class="day-content" id="out-miercoles">Tortitas de papa con atún y verduras</div>
+      </div>
+      <div class="day-row" id="row-jueves">
+        <div class="day-badge bg-jueves">JUEVES</div>
+        <div class="day-content" id="out-jueves">Huevos a la mexicana con calabacitas</div>
+      </div>
+      <div class="day-row" id="row-viernes">
+        <div class="day-badge bg-viernes">VIERNES</div>
+        <div class="day-content" id="out-viernes">Tacos de carne asada con ensalada</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="footer-note">El desayuno se sirve con bebida y fruta</div>
+      <div class="fee-container">
+        <div class="fee-label">CUOTA DE RECUPERACIÓN</div>
+        <div class="fee-amount" id="out-cuota">$15</div>
+        <div class="fee-unit">POR NIÑO</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

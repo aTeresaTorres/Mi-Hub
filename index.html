@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Hub · Sistemas</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Fondo decorativo -->
+  <div class="bg-blob bg-blob-1"></div>
+  <div class="bg-blob bg-blob-2"></div>
+  <div class="bg-blob bg-blob-3"></div>
+
+  <header class="hub-header">
+    <div class="hub-brand">
+      <div class="hub-logo">H</div>
+      <div>
+        <h1 class="hub-title">Mi Hub</h1>
+        <p class="hub-subtitle">Todos mis sistemas en un solo lugar</p>
+      </div>
+    </div>
+
+    <div class="hub-clock" id="hub-clock"></div>
+  </header>
+
+  <div class="hub-search-wrap">
+    <input
+      type="text"
+      id="hub-search"
+      class="hub-search"
+      placeholder="🔍  Buscar una app..."
+      autocomplete="off"
+      spellcheck="false"
+    >
+  </div>
+
+  <main class="hub-grid" id="hub-grid">
+    <!-- Las tarjetas se generan desde app.js -->
+  </main>
+
+  <p class="hub-empty" id="hub-empty" hidden>No hay apps que coincidan con tu búsqueda.</p>
+
+  <footer class="hub-footer">
+    <span>Hecho para mí · <span id="hub-count">0</span> apps</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
