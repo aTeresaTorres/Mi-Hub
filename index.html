@@ -5,47 +5,62 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mi Hub · Sistemas</title>
   <link rel="icon" href="assets/favicon.ico">
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Fondo decorativo -->
-  <div class="bg-blob bg-blob-1"></div>
-  <div class="bg-blob bg-blob-2"></div>
-  <div class="bg-blob bg-blob-3"></div>
+  <!-- Fondo de partículas -->
+  <canvas id="particles"></canvas>
 
-  <header class="hub-header">
+  <!-- Resplandores ambientales -->
+  <div class="ambient ambient-1"></div>
+  <div class="ambient ambient-2"></div>
+
+  <!-- Barra superior -->
+  <header class="hub-topbar">
     <div class="hub-brand">
-      <div class="hub-logo">H</div>
-      <div>
-        <h1 class="hub-title">Mi Hub</h1>
-        <p class="hub-subtitle">Todos mis sistemas en un solo lugar</p>
-      </div>
+      <span class="hub-brand-dot"></span>
+      <span class="hub-brand-name">MI HUB</span>
+    </div>
+
+    <div class="hub-search-wrap">
+      <input
+        type="text"
+        id="hub-search"
+        class="hub-search"
+        placeholder="Buscar sistema..."
+        autocomplete="off"
+        spellcheck="false"
+      >
     </div>
 
     <div class="hub-clock" id="hub-clock"></div>
   </header>
 
-  <div class="hub-search-wrap">
-    <input
-      type="text"
-      id="hub-search"
-      class="hub-search"
-      placeholder="🔍  Buscar una app..."
-      autocomplete="off"
-      spellcheck="false"
-    >
-  </div>
+  <!-- Escenario principal -->
+  <main class="hub-stage" id="hub-stage">
 
-  <main class="hub-grid" id="hub-grid">
-    <!-- Las tarjetas se generan desde app.js -->
+    <!-- Núcleo central -->
+    <div class="hub-core" id="hub-core">
+      <div class="hub-core-ring"></div>
+      <div class="hub-core-ring ring-2"></div>
+      <div class="hub-core-glow"></div>
+      <div class="hub-core-logo">
+        <!-- LOGO PNG: coloca tu archivo en assets/logo.png -->
+        <img src="assets/logo.png" alt="Logo Mi Hub">
+      </div>
+    </div>
+
+    <!-- Contenedor donde JS coloca las 4 tarjetas alrededor -->
+    <div class="hub-nodes" id="hub-grid"></div>
+
   </main>
 
-  <p class="hub-empty" id="hub-empty" hidden>No hay apps que coincidan con tu búsqueda.</p>
+  <p class="hub-empty" id="hub-empty" hidden>No hay sistemas que coincidan con tu búsqueda.</p>
 
   <footer class="hub-footer">
-    <span>Hecho para mí · <span id="hub-count">0</span> apps</span>
+    <span><span id="hub-count">0</span> sistemas activos</span>
   </footer>
 
   <script src="app.js"></script>
